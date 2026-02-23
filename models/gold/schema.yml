@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_patient
+    columns:
+      - name: patient_sk
+        tests:
+          - not_null
+          - unique
+
+  - name: fact_encounter
+    columns:
+      - name: patient_sk
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_sk
+
+  - name: fact_observation
+    columns:
+      - name: patient_sk
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_sk
